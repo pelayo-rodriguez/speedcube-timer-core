@@ -21,4 +21,16 @@ class SolveTest {
     fun dnfHasNoEffectiveTime() {
         assertNull(Solve(12345, Penalty.DNF).effectiveMs)
     }
+
+    @Test
+    fun solveTimesFromSolvesUseEffectiveTimes() {
+        val solves = listOf(Solve(10000, Penalty.NONE), Solve(12000, Penalty.PLUS_TWO), Solve(9000, Penalty.DNF))
+        assertEquals(SolveTimes.ofEffectiveMs(listOf(10000L, 14000L, null)), SolveTimes.of(solves))
+    }
+
+    @Test
+    fun timeResultMs() {
+        assertEquals(12345L, TimeResult.Time(12345).msOrNull)
+        assertNull(TimeResult.Dnf.msOrNull)
+    }
 }
