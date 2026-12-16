@@ -3,6 +3,7 @@ package com.projects.pelayo.speedcubetimer.core.stats
 import com.projects.pelayo.speedcubetimer.core.solve.SolveTimes
 import com.projects.pelayo.speedcubetimer.core.solve.TimeResult
 import kotlin.math.ceil
+import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -112,6 +113,42 @@ class WcaAveragesTest {
         assertEquals(TimeResult.Time(11000), WcaAverages.meanOfLast(3, times(null, 10000, 12000, 11000)))
         assertNull(WcaAverages.meanOfLast(3, times(10000, 12000)))
         assertNull(WcaAverages.meanOfLast(0, times(10000)))
+    }
+    @Test
+    fun bestAverageIsTheLowestWindow() {
+        val times = times(30000, 9000, 8000, 7000, 6000, 5000, 20000, 20000, 20000, 20000, 20000)
+        assertEquals(TimeResult.Time(7000), WcaAverages.bestAverage(5, times))
+    }
+
+    @Test
+    fun bestAverageWithRepeatedTimes() {
+        val times = times(10000, 10000, 10000, 12000, 10000, 9000, 10000, 10000, 9000)
+        assertEquals(TimeResult.Time(9667), WcaAverages.bestAverage(5, times))
+    }
+
+    @Test
+    fun bestAverageSkipsDnfWindows() {
+        assertEquals(TimeResult.Time(12000), WcaAverages.bestAverage(5, times(14000, 13000, 12000, 11000, 10000, null, null)))
+        assertEquals(TimeResult.Dnf, WcaAverages.bestAverage(5, times(null, null, null, null, null, null)))
+    }
+
+    @Test
+    fun bestAverageNeedsAtLeastOneWindow() {
+        assertNull(WcaAverages.bestAverage(5, times(1000, 2000, 3000, 4000)))
+        assertNull(WcaAverages.bestAverage(2, times(1000, 2000, 3000)))
+    }
+
+    @Test
+    fun bestAverageMatchesEachWindow() {
+        val random = Random(5)
+        repeat(500) {
+            val values = List(random.nextInt(0, 60)) { if (random.nextInt(10) == 0) null else random.nextLong(8000, 14000) }
+            for (n in listOf(3, 5, 12, 25)) {
+                val windows = (n..values.size).mapNotNull { WcaAverages.trimmedAverage(SolveTimes.ofEffectiveMs(values.subList(it - n, it))) }
+                val best = windows.filterIsInstance<TimeResult.Time>().minByOrNull { it.ms } ?: windows.firstOrNull()
+                assertEquals(best, WcaAverages.bestAverage(n, SolveTimes.ofEffectiveMs(values)), "n=$n $values")
+            }
+        }
     }
 
     private fun average(vararg times: Long?) = WcaAverages.trimmedAverage(SolveTimes.ofEffectiveMs(times.toList()))

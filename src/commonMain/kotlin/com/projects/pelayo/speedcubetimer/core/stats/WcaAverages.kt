@@ -63,6 +63,18 @@ object WcaAverages {
         return TimeResult.Time(times.values.filterNotNull().min())
     }
 
+    /** Best Average of N over every window of N consecutive times */
+    fun bestAverage(n: Int, times: SolveTimes): TimeResult? {
+        if (n < 3 || times.values.size < n)
+            return null
+
+        val averageOfWindow = times.values.windowed(n) {
+            window -> trimmedAverage(window)
+        }
+
+        return best(SolveTimes.ofEffectiveMs(averageOfWindow.map { it?.msOrNull }))
+    }
+
     private fun trimmedAverage(values: List<Long?>): TimeResult? {
         if (values.size < 3) return null
 
