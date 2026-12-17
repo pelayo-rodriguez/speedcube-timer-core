@@ -5,6 +5,7 @@ import org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeTest
 plugins {
     kotlin("multiplatform") version "2.5.0"
     kotlin("plugin.serialization") version "2.5.0"
+    `maven-publish`
 }
 
 group = "com.projects.pelayo"
@@ -51,4 +52,20 @@ tasks.withType<KotlinNativeTest>().configureEach {
     // simctl passes variables prefixed with SIMCTL_CHILD_ to the simulator
     environment("SIMCTL_CHILD_CASES_DIR", casesDir)
     environment("CASES_DIR", casesDir)
+}
+
+publishing {
+    publications.withType<MavenPublication> {
+        pom {
+            name = "SpeedCube Timer Core"
+            description = "Solve times, WCA averages and inspection rules shared by the SpeedCube Timer apps"
+            url = "https://github.com/pelayo-rodriguez/speedcube-timer-core"
+            licenses {
+                license {
+                    name = "Apache-2.0"
+                    url = "https://www.apache.org/licenses/LICENSE-2.0"
+                }
+            }
+        }
+    }
 }
