@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "solves": [
+    { "name": "no penalty", "rawMs": 12345, "penalty": "none", "expectedEffectiveMs": 12345 },
+    { "name": "+2 adds 2000 ms", "rawMs": 12345, "penalty": "plusTwo", "expectedEffectiveMs": 14345 },
+    { "name": "+2 on a sub-second time", "rawMs": 450, "penalty": "plusTwo", "expectedEffectiveMs": 2450 },
+    { "name": "+2 in ms, not in seconds (iOS adds 2.0 s to a Double)", "rawMs": 30767, "penalty": "plusTwo", "expectedEffectiveMs": 32767 },
+    { "name": "DNF has no effective time", "rawMs": 12345, "penalty": "dnf", "expectedEffectiveMs": null },
+    { "name": "DNF of a zero time", "rawMs": 0, "penalty": "dnf", "expectedEffectiveMs": null }
+  ]
+}

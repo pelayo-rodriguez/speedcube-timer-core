@@ -1,0 +1,523 @@
+{
+  "version": 1,
+  "trimCounts": [
+    { "n": 1, "trim": 1 },
+    { "n": 3, "trim": 1 },
+    { "n": 4, "trim": 1 },
+    { "n": 5, "trim": 1 },
+    { "n": 12, "trim": 1 },
+    { "n": 20, "trim": 1 },
+    { "n": 21, "trim": 2 },
+    { "n": 40, "trim": 2 },
+    { "n": 41, "trim": 3 },
+    { "n": 50, "trim": 3 },
+    { "n": 100, "trim": 5 },
+    { "n": 101, "trim": 6 },
+    { "n": 1000, "trim": 50 },
+    { "n": 1001, "trim": 51 }
+  ],
+  "averages": [
+    {
+      "name": "Ao5",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [10000, 12000, 11000, 15000, 9000],
+      "expected": { "result": "time", "ms": 11000 }
+    },
+    {
+      "name": "Ao5 with one DNF, counted as the worst",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [10000, 12000, null, 15000, 9000],
+      "expected": { "result": "time", "ms": 12333 }
+    },
+    {
+      "name": "Ao5 with a DNF that had the lowest stored time",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [12000, 14000, null, 13000, 10000],
+      "expected": { "result": "time", "ms": 13000 }
+    },
+    {
+      "name": "Ao5 with two DNFs is DNF",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [10000, null, null, 15000, 9000],
+      "expected": { "result": "dnf", "ms": null }
+    },
+    {
+      "name": "Ao5 with repeated times",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [10000, 10000, 10000, 10000, 10000],
+      "expected": { "result": "time", "ms": 10000 }
+    },
+    {
+      "name": "Ao3: one trimmed on each side",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [30000, 10000, 20000],
+      "expected": { "result": "time", "ms": 20000 }
+    },
+    {
+      "name": "Ao4",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [10000, 11000, 13000, 20000],
+      "expected": { "result": "time", "ms": 12000 }
+    },
+    {
+      "name": "Ao12",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000],
+      "expected": { "result": "time", "ms": 6500 }
+    },
+    {
+      "name": "Ao12 with one DNF",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [null, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000],
+      "expected": { "result": "time", "ms": 7500 }
+    },
+    {
+      "name": "Ao12 with two DNFs is DNF",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [null, 2000, 3000, 4000, 5000, null, 7000, 8000, 9000, 10000, 11000, 12000],
+      "expected": { "result": "dnf", "ms": null }
+    },
+    {
+      "name": "Ao20: still one trimmed per side",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000, 14000, 15000, 16000, 17000, 18000, 19000, 20000],
+      "expected": { "result": "time", "ms": 10500 }
+    },
+    {
+      "name": "Ao21: two trimmed per side",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000, 14000, 15000, 16000, 17000, 18000, 19000, 20000, 21000],
+      "expected": { "result": "time", "ms": 11000 }
+    },
+    {
+      "name": "Ao21 with two DNFs",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [1000, 2000, 3000, null, 5000, 6000, 7000, null, 9000, 10000, 11000, 12000, 13000, 14000, 15000, 16000, 17000, 18000, 19000, 20000, 21000],
+      "expected": { "result": "time", "ms": 12706 }
+    },
+    {
+      "name": "Ao50",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000, 14000, 15000, 16000, 17000, 18000, 19000, 20000, 21000, 22000, 23000, 24000, 25000, 26000, 27000, 28000, 29000, 30000, 31000, 32000, 33000, 34000, 35000, 36000, 37000, 38000, 39000, 40000, 41000, 42000, 43000, 44000, 45000, 46000, 47000, 48000, 49000, 50000],
+      "expected": { "result": "time", "ms": 25500 }
+    },
+    {
+      "name": "Ao50 with three DNFs among the worst",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000, 14000, 15000, 16000, 17000, 18000, 19000, 20000, 21000, 22000, 23000, 24000, 25000, 26000, 27000, 28000, 29000, 30000, 31000, 32000, 33000, 34000, 35000, 36000, 37000, 38000, 39000, 40000, 41000, 42000, 43000, 44000, 45000, 46000, 47000, null, null, null],
+      "expected": { "result": "time", "ms": 25500 }
+    },
+    {
+      "name": "Ao50 with three DNFs among the best",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [null, null, null, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000, 14000, 15000, 16000, 17000, 18000, 19000, 20000, 21000, 22000, 23000, 24000, 25000, 26000, 27000, 28000, 29000, 30000, 31000, 32000, 33000, 34000, 35000, 36000, 37000, 38000, 39000, 40000, 41000, 42000, 43000, 44000, 45000, 46000, 47000, 48000, 49000, 50000],
+      "expected": { "result": "time", "ms": 28500 }
+    },
+    {
+      "name": "Ao50 with four DNFs is DNF",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [null, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, null, 12000, 13000, 14000, 15000, 16000, 17000, 18000, 19000, 20000, null, 22000, 23000, 24000, 25000, 26000, 27000, 28000, 29000, 30000, null, 32000, 33000, 34000, 35000, 36000, 37000, 38000, 39000, 40000, 41000, 42000, 43000, 44000, 45000, 46000, 47000, 48000, 49000, 50000],
+      "expected": { "result": "dnf", "ms": null }
+    },
+    {
+      "name": "Ao100",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000, 14000, 15000, 16000, 17000, 18000, 19000, 20000, 21000, 22000, 23000, 24000, 25000, 26000, 27000, 28000, 29000, 30000, 31000, 32000, 33000, 34000, 35000, 36000, 37000, 38000, 39000, 40000, 41000, 42000, 43000, 44000, 45000, 46000, 47000, 48000, 49000, 50000, 51000, 52000, 53000, 54000, 55000, 56000, 57000, 58000, 59000, 60000, 61000, 62000, 63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000, 72000, 73000, 74000, 75000, 76000, 77000, 78000, 79000, 80000, 81000, 82000, 83000, 84000, 85000, 86000, 87000, 88000, 89000, 90000, 91000, 92000, 93000, 94000, 95000, 96000, 97000, 98000, 99000, 100000],
+      "expected": { "result": "time", "ms": 50500 }
+    },
+    {
+      "name": "Ao100 with five DNFs",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [null, null, null, null, null, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000, 14000, 15000, 16000, 17000, 18000, 19000, 20000, 21000, 22000, 23000, 24000, 25000, 26000, 27000, 28000, 29000, 30000, 31000, 32000, 33000, 34000, 35000, 36000, 37000, 38000, 39000, 40000, 41000, 42000, 43000, 44000, 45000, 46000, 47000, 48000, 49000, 50000, 51000, 52000, 53000, 54000, 55000, 56000, 57000, 58000, 59000, 60000, 61000, 62000, 63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000, 72000, 73000, 74000, 75000, 76000, 77000, 78000, 79000, 80000, 81000, 82000, 83000, 84000, 85000, 86000, 87000, 88000, 89000, 90000, 91000, 92000, 93000, 94000, 95000, 96000, 97000, 98000, 99000, 100000],
+      "expected": { "result": "time", "ms": 55500 }
+    },
+    {
+      "name": "Ao100 with six DNFs is DNF",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [null, null, null, null, null, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000, 14000, 15000, 16000, 17000, 18000, 19000, 20000, 21000, 22000, 23000, 24000, 25000, 26000, 27000, 28000, 29000, 30000, 31000, 32000, 33000, 34000, 35000, 36000, 37000, 38000, 39000, 40000, 41000, 42000, 43000, 44000, 45000, 46000, 47000, 48000, 49000, 50000, 51000, 52000, 53000, 54000, 55000, 56000, 57000, 58000, 59000, 60000, 61000, 62000, 63000, 64000, 65000, 66000, 67000, 68000, 69000, 70000, 71000, 72000, 73000, 74000, 75000, 76000, 77000, 78000, 79000, 80000, 81000, 82000, 83000, 84000, 85000, 86000, 87000, 88000, 89000, 90000, 91000, 92000, 93000, 94000, 95000, 96000, 97000, 98000, 99000, null],
+      "expected": { "result": "dnf", "ms": null }
+    },
+    {
+      "name": "Trimmed average with no times",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [],
+      "expected": { "result": "none", "ms": null }
+    },
+    {
+      "name": "Trimmed average with two times",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [10000, 11000],
+      "expected": { "result": "none", "ms": null }
+    },
+    {
+      "name": "MoN with no times",
+      "function": "mean",
+      "n": null,
+      "times": [],
+      "expected": { "result": "none", "ms": null }
+    },
+    {
+      "name": "Best Ao5 with four times",
+      "function": "bestAverage",
+      "n": 5,
+      "times": [1000, 2000, 3000, 4000],
+      "expected": { "result": "none", "ms": null }
+    },
+    {
+      "name": "Ao5 of the last with four times",
+      "function": "averageOfLast",
+      "n": 5,
+      "times": [1000, 2000, 3000, 4000],
+      "expected": { "result": "none", "ms": null }
+    },
+    {
+      "name": "Ao2 of the last does not exist",
+      "function": "averageOfLast",
+      "n": 2,
+      "times": [1000, 2000, 3000, 4000],
+      "expected": { "result": "none", "ms": null }
+    },
+    {
+      "name": "Mo3 of the last with two times",
+      "function": "meanOfLast",
+      "n": 3,
+      "times": [1000, 2000],
+      "expected": { "result": "none", "ms": null }
+    },
+    {
+      "name": "Mo0 of the last does not exist",
+      "function": "meanOfLast",
+      "n": 0,
+      "times": [1000, 2000],
+      "expected": { "result": "none", "ms": null }
+    },
+    {
+      "name": "Mean of valid with no times",
+      "function": "meanOfValid",
+      "n": null,
+      "times": [],
+      "expected": { "result": "none", "ms": null }
+    },
+    {
+      "name": "Best with no times",
+      "function": "best",
+      "n": null,
+      "times": [],
+      "expected": { "result": "none", "ms": null }
+    },
+    {
+      "name": "Ao5 all DNF",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [null, null, null, null, null],
+      "expected": { "result": "dnf", "ms": null }
+    },
+    {
+      "name": "Ao12 all DNF",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [null, null, null, null, null, null, null, null, null, null, null, null],
+      "expected": { "result": "dnf", "ms": null }
+    },
+    {
+      "name": "Mo3 all DNF",
+      "function": "mean",
+      "n": null,
+      "times": [null, null, null],
+      "expected": { "result": "dnf", "ms": null }
+    },
+    {
+      "name": "Best Ao5 all DNF",
+      "function": "bestAverage",
+      "n": 5,
+      "times": [null, null, null, null, null, null, null, null, null, null, null, null],
+      "expected": { "result": "dnf", "ms": null }
+    },
+    {
+      "name": "Mean of valid all DNF",
+      "function": "meanOfValid",
+      "n": null,
+      "times": [null, null, null, null, null, null, null, null, null, null, null, null],
+      "expected": { "result": "dnf", "ms": null },
+      "iosCurrent": { "result": "none", "ms": null, "source": "StatsCalculator.calculateMean (shows \"--\")" }
+    },
+    {
+      "name": "Best all DNF",
+      "function": "best",
+      "n": null,
+      "times": [null, null, null, null, null, null, null, null, null, null, null, null],
+      "expected": { "result": "dnf", "ms": null },
+      "iosCurrent": { "result": "none", "ms": null, "source": "StatsCalculator.calculateBest (shows \"--\")" }
+    },
+    {
+      "name": "Mo3 is the untrimmed mean",
+      "function": "mean",
+      "n": null,
+      "times": [10000, 20000, 12000],
+      "expected": { "result": "time", "ms": 14000 }
+    },
+    {
+      "name": "Mo3 of the last",
+      "function": "meanOfLast",
+      "n": 3,
+      "times": [null, 10000, 20000, 12000],
+      "expected": { "result": "time", "ms": 14000 }
+    },
+    {
+      "name": "Mo3 with one DNF is DNF",
+      "function": "mean",
+      "n": null,
+      "times": [10000, null, 12000],
+      "expected": { "result": "dnf", "ms": null }
+    },
+    {
+      "name": "Mo1 of the last",
+      "function": "meanOfLast",
+      "n": 1,
+      "times": [10000, 12345],
+      "expected": { "result": "time", "ms": 12345 }
+    },
+    {
+      "name": "Ao5 of the last uses the most recent",
+      "function": "averageOfLast",
+      "n": 5,
+      "times": [99000, 10000, 12000, 11000, 8000, 20000],
+      "expected": { "result": "time", "ms": 11000 }
+    },
+    {
+      "name": "Ao12 of the last with a DNF outside the window",
+      "function": "averageOfLast",
+      "n": 12,
+      "times": [null, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000],
+      "expected": { "result": "time", "ms": 6500 }
+    },
+    {
+      "name": "Best Ao5 with sliding window",
+      "function": "bestAverage",
+      "n": 5,
+      "times": [30000, 9000, 8000, 7000, 6000, 5000, 20000, 20000, 20000, 20000, 20000],
+      "expected": { "result": "time", "ms": 7000 }
+    },
+    {
+      "name": "Best Ao5 skipping DNF windows",
+      "function": "bestAverage",
+      "n": 5,
+      "times": [14000, 13000, 12000, 11000, 10000, null, null],
+      "expected": { "result": "time", "ms": 12000 }
+    },
+    {
+      "name": "Best Ao5 with repeated times entering and leaving",
+      "function": "bestAverage",
+      "n": 5,
+      "times": [10000, 10000, 10000, 12000, 10000, 9000, 10000, 10000, 9000],
+      "expected": { "result": "time", "ms": 9667 }
+    },
+    {
+      "name": "Best Ao3",
+      "function": "bestAverage",
+      "n": 3,
+      "times": [10000, 9000, 30000, 8000, 8500, null, 7000],
+      "expected": { "result": "time", "ms": 8500 }
+    },
+    {
+      "name": "Best Ao12",
+      "function": "bestAverage",
+      "n": 12,
+      "times": [15000, null, 14000, 13500, 12800, 16000, 11900, 12200, 13000, 12700, null, 12400, 12300, 11800, 12000, 12100],
+      "expected": { "result": "time", "ms": 12740 }
+    },
+    {
+      "name": "Best Ao12 with a single window",
+      "function": "bestAverage",
+      "n": 12,
+      "times": [1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000],
+      "expected": { "result": "time", "ms": 6500 }
+    },
+    {
+      "name": "+2 counts in the effective time (Ao5)",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [12000, 11000, 13000, 9000, 20000],
+      "plusTwo": [0],
+      "expected": { "result": "time", "ms": 12000 }
+    },
+    {
+      "name": "+2 counts in the effective time (Mo3)",
+      "function": "mean",
+      "n": null,
+      "times": [12000, 11000, 13000],
+      "plusTwo": [0],
+      "expected": { "result": "time", "ms": 12000 }
+    },
+    {
+      "name": "+2 counts in the effective time (best)",
+      "function": "best",
+      "n": null,
+      "times": [12000, 11000, 13000, 9000, 20000],
+      "plusTwo": [0],
+      "expected": { "result": "time", "ms": 9000 }
+    },
+    {
+      "name": "Ao5 of the last with one DNF",
+      "function": "averageOfLast",
+      "n": 5,
+      "times": [20000, 9000, 13000, 11000, null],
+      "expected": { "result": "time", "ms": 14667 }
+    },
+    {
+      "name": "Mo3 of the last with one DNF",
+      "function": "meanOfLast",
+      "n": 3,
+      "times": [20000, 9000, 13000, 11000, null],
+      "expected": { "result": "dnf", "ms": null }
+    },
+    {
+      "name": "Ao12 of the last with five times",
+      "function": "averageOfLast",
+      "n": 12,
+      "times": [20000, 9000, 13000, 11000, null],
+      "expected": { "result": "none", "ms": null }
+    },
+    {
+      "name": "Best Ao5 with one DNF",
+      "function": "bestAverage",
+      "n": 5,
+      "times": [20000, 9000, 13000, 11000, null],
+      "expected": { "result": "time", "ms": 14667 }
+    },
+    {
+      "name": "Rounds down to the nearest ms",
+      "function": "mean",
+      "n": null,
+      "times": [1001, 1001, 1002],
+      "expected": { "result": "time", "ms": 1001 }
+    },
+    {
+      "name": "Rounds up to the nearest ms",
+      "function": "mean",
+      "n": null,
+      "times": [1001, 1002, 1002],
+      "expected": { "result": "time", "ms": 1002 }
+    },
+    {
+      "name": "Exact mean of 10000.5 ms that falls below in Double",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [1000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10000, 10005, 99000],
+      "expected": { "result": "time", "ms": 10000 }
+    },
+    {
+      "name": "Exact mean of 1000.5 ms",
+      "function": "meanOfValid",
+      "n": null,
+      "times": [1000, 1001],
+      "expected": { "result": "time", "ms": 1001 }
+    },
+    {
+      "name": "Exact mean of 10000.5 ms",
+      "function": "meanOfValid",
+      "n": null,
+      "times": [10000, 10001],
+      "expected": { "result": "time", "ms": 10000 }
+    },
+    {
+      "name": "Exact mean of 12345.5 ms",
+      "function": "meanOfValid",
+      "n": null,
+      "times": [12345, 12346],
+      "expected": { "result": "time", "ms": 12346 }
+    },
+    {
+      "name": "Mean of valid without DNFs",
+      "function": "meanOfValid",
+      "n": null,
+      "times": [10000, null, 12000],
+      "expected": { "result": "time", "ms": 11000 }
+    },
+    {
+      "name": "Mean of valid of a single time",
+      "function": "meanOfValid",
+      "n": null,
+      "times": [null, 12345, null],
+      "expected": { "result": "time", "ms": 12345 }
+    },
+    {
+      "name": "Best with DNF",
+      "function": "best",
+      "n": null,
+      "times": [null, 12000, null, 11500],
+      "expected": { "result": "time", "ms": 11500 }
+    },
+    {
+      "name": "Times over one hour",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [3723004, 3600000, 3700500, 4000000, 3650250],
+      "expected": { "result": "time", "ms": 3691251 }
+    },
+    {
+      "name": "+2 added in ms (iOS adds it in seconds)",
+      "function": "meanOfValid",
+      "n": null,
+      "times": [32767, 4564],
+      "plusTwo": [0],
+      "expected": { "result": "time", "ms": 18666 },
+      "iosCurrent": { "result": "time", "ms": 18665, "source": "StatsCalculator.calculateMean, with timeValue + 2.0" }
+    },
+    {
+      "name": "+2 added in ms in a trimmed average (iOS adds it in seconds)",
+      "function": "trimmedAverage",
+      "n": null,
+      "times": [32754, 30659, 32740, 30687],
+      "plusTwo": [0, 2],
+      "expected": { "result": "time", "ms": 31714 },
+      "iosCurrent": { "result": "time", "ms": 31713, "source": "StatsCalculator.trimmedAverage, with timeValue + 2.0" }
+    },
+    {
+      "name": "Mean of valid summed from newest to oldest",
+      "function": "meanOfValid",
+      "n": null,
+      "times": [12322, 10465, 8279, 10772],
+      "expected": { "result": "time", "ms": 10460 },
+      "iosCurrent": { "result": "time", "ms": 10459, "source": "StatsSummary.mean in Advanced Statistics (sums in ascending order)" }
+    },
+    {
+      "name": "MoN summed from newest to oldest",
+      "function": "mean",
+      "n": null,
+      "times": [8206, 8727, 11022, 15651],
+      "expected": { "result": "time", "ms": 10902 },
+      "iosCurrent": { "result": "time", "ms": 10901, "source": "AdvancedStatsCalculator.averageRow, custom MoN (sums in chronological order)" }
+    },
+    {
+      "name": "Best Ao50 summed in seconds",
+      "function": "bestAverage",
+      "n": 50,
+      "times": [10008, 10045, 10054, 10038, 10032, 10086, 10030, 10086, 10078, 10004, 10049, 10074, 10070, 10066, 10041, 10028, 10010, 10073, 10041, 10023, 10098, 10074, 10098, 10072, 10009, 10042, 10087, 10030, 10092, 10015, 10054, 10097, 10007, 10004, 10005, 10085, 10057, 10056, 10052, 10005, 10051, 10079, 10083, 10071, 10085, 10077, 10073, 10057, 10017, 10092],
+      "expected": { "result": "time", "ms": 10053 },
+      "iosCurrent": { "result": "time", "ms": 10054, "source": "AdvancedStatsCalculator.bestTrimmedAverage, windows over 12 in integer microseconds" }
+    }
+  ]
+}
