@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
 import org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeTest
 
 plugins {
@@ -21,8 +22,13 @@ kotlin {
         compilerOptions.jvmTarget = JvmTarget.JVM_17
     }
 
-    iosArm64()
-    iosSimulatorArm64()
+    val xcf = XCFramework("SpeedCubeTimerCore")
+    listOf(iosArm64(), iosSimulatorArm64()).forEach {
+        it.binaries.framework {
+            baseName = "SpeedCubeTimerCore"
+            xcf.add(this)
+        }
+    }
 
     sourceSets {
         commonTest.dependencies {
