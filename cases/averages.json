@@ -260,16 +260,14 @@
       "function": "meanOfValid",
       "n": null,
       "times": [null, null, null, null, null, null, null, null, null, null, null, null],
-      "expected": { "result": "dnf", "ms": null },
-      "iosCurrent": { "result": "none", "ms": null, "source": "StatsCalculator.calculateMean (shows \"--\")" }
+      "expected": { "result": "dnf", "ms": null }
     },
     {
       "name": "Best all DNF",
       "function": "best",
       "n": null,
       "times": [null, null, null, null, null, null, null, null, null, null, null, null],
-      "expected": { "result": "dnf", "ms": null },
-      "iosCurrent": { "result": "none", "ms": null, "source": "StatsCalculator.calculateBest (shows \"--\")" }
+      "expected": { "result": "dnf", "ms": null }
     },
     {
       "name": "Mo3 is the untrimmed mean",
@@ -360,7 +358,6 @@
       "function": "trimmedAverage",
       "n": null,
       "times": [12000, 11000, 13000, 9000, 20000],
-      "plusTwo": [0],
       "expected": { "result": "time", "ms": 12000 }
     },
     {
@@ -368,7 +365,6 @@
       "function": "mean",
       "n": null,
       "times": [12000, 11000, 13000],
-      "plusTwo": [0],
       "expected": { "result": "time", "ms": 12000 }
     },
     {
@@ -376,7 +372,6 @@
       "function": "best",
       "n": null,
       "times": [12000, 11000, 13000, 9000, 20000],
-      "plusTwo": [0],
       "expected": { "result": "time", "ms": 9000 }
     },
     {
@@ -478,46 +473,39 @@
       "expected": { "result": "time", "ms": 3691251 }
     },
     {
-      "name": "+2 added in ms (iOS adds it in seconds)",
+      "name": "+2 added in ms",
       "function": "meanOfValid",
       "n": null,
       "times": [32767, 4564],
-      "plusTwo": [0],
-      "expected": { "result": "time", "ms": 18666 },
-      "iosCurrent": { "result": "time", "ms": 18665, "source": "StatsCalculator.calculateMean, with timeValue + 2.0" }
+      "expected": { "result": "time", "ms": 18666 }
     },
     {
-      "name": "+2 added in ms in a trimmed average (iOS adds it in seconds)",
+      "name": "+2 added in ms in a trimmed average",
       "function": "trimmedAverage",
       "n": null,
       "times": [32754, 30659, 32740, 30687],
-      "plusTwo": [0, 2],
-      "expected": { "result": "time", "ms": 31714 },
-      "iosCurrent": { "result": "time", "ms": 31713, "source": "StatsCalculator.trimmedAverage, with timeValue + 2.0" }
+      "expected": { "result": "time", "ms": 31714 }
     },
     {
       "name": "Mean of valid summed from newest to oldest",
       "function": "meanOfValid",
       "n": null,
       "times": [12322, 10465, 8279, 10772],
-      "expected": { "result": "time", "ms": 10460 },
-      "iosCurrent": { "result": "time", "ms": 10459, "source": "StatsSummary.mean in Advanced Statistics (sums in ascending order)" }
+      "expected": { "result": "time", "ms": 10460 }
     },
     {
       "name": "MoN summed from newest to oldest",
       "function": "mean",
       "n": null,
       "times": [8206, 8727, 11022, 15651],
-      "expected": { "result": "time", "ms": 10902 },
-      "iosCurrent": { "result": "time", "ms": 10901, "source": "AdvancedStatsCalculator.averageRow, custom MoN (sums in chronological order)" }
+      "expected": { "result": "time", "ms": 10902 }
     },
     {
       "name": "Best Ao50 summed in seconds",
       "function": "bestAverage",
       "n": 50,
       "times": [10008, 10045, 10054, 10038, 10032, 10086, 10030, 10086, 10078, 10004, 10049, 10074, 10070, 10066, 10041, 10028, 10010, 10073, 10041, 10023, 10098, 10074, 10098, 10072, 10009, 10042, 10087, 10030, 10092, 10015, 10054, 10097, 10007, 10004, 10005, 10085, 10057, 10056, 10052, 10005, 10051, 10079, 10083, 10071, 10085, 10077, 10073, 10057, 10017, 10092],
-      "expected": { "result": "time", "ms": 10053 },
-      "iosCurrent": { "result": "time", "ms": 10054, "source": "AdvancedStatsCalculator.bestTrimmedAverage, windows over 12 in integer microseconds" }
+      "expected": { "result": "time", "ms": 10053 }
     }
   ]
 }
