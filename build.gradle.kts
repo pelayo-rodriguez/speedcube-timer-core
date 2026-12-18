@@ -62,8 +62,8 @@ publishing {
             url = "https://github.com/pelayo-rodriguez/speedcube-timer-core"
             licenses {
                 license {
-                    name = "Apache-2.0"
-                    url = "https://www.apache.org/licenses/LICENSE-2.0"
+                    name = "GPL-3.0-or-later"
+                    url = "https://www.gnu.org/licenses/gpl-3.0.html"
                 }
             }
         }
